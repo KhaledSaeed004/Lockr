@@ -1,3 +1,4 @@
+import "./src/utils/env";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

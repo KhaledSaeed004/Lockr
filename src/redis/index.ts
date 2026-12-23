@@ -1,6 +1,7 @@
+import { env } from "@/utils/env";
 import Redis from "ioredis";
 
-const connString = process.env.REDIS_URL!
+const connString = env.REDIS_URL
 
 const globalForRedis = globalThis as unknown as {
     redis?: Redis
@@ -12,6 +13,6 @@ export const redis =
         connectTimeout: 2000
     })
 
-if (process.env.NODE_ENV !== "production") {
+if (env.NODE_ENV !== "production") {
     globalForRedis.redis = redis;
 }

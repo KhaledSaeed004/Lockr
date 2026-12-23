@@ -1,7 +1,8 @@
+import { env } from "@/utils/env"
 import { drizzle } from "drizzle-orm/postgres-js"
 import postgres from "postgres"
 
-const connString = process.env.DATABASE_URL!
+const connString = env.DATABASE_URL
 
 const globalForDB = globalThis as unknown as {
     conn: postgres.Sql | undefined
@@ -9,7 +10,7 @@ const globalForDB = globalThis as unknown as {
 
 const conn = globalForDB.conn ?? postgres(connString, { prepare: false })
 
-if (process.env.NODE_ENV !== "production") {
+if (env.NODE_ENV !== "production") {
     globalForDB.conn = conn;
 }
 
